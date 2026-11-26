@@ -5,6 +5,51 @@
             "complex_modifications": {
                 "rules": [
                     {
+                        "description": "Aula F75 Mac mode: F3/F4 macros (Cmd+Tab/Cmd+H within 20 ms) trigger Shottr shortcuts",
+                        "manipulators": [
+                            {
+                                "conditions": [
+                                    {
+                                        "identifiers": [{ "product_id": 268, "vendor_id": 9610 }],
+                                        "type": "device_if"
+                                    }
+                                ],
+                                "from": {
+                                    "simultaneous": [{ "key_code": "left_command" }, { "key_code": "h" }],
+                                    "simultaneous_options": { "key_down_order": "strict" }
+                                },
+                                "parameters": { "basic.simultaneous_threshold_milliseconds": 20 },
+                                "to": [
+                                    {
+                                        "key_code": "4",
+                                        "modifiers": ["left_command", "left_shift"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "identifiers": [{ "product_id": 268, "vendor_id": 9610 }],
+                                        "type": "device_if"
+                                    }
+                                ],
+                                "from": {
+                                    "simultaneous": [{ "key_code": "left_command" }, { "key_code": "tab" }],
+                                    "simultaneous_options": { "key_down_order": "strict" }
+                                },
+                                "parameters": { "basic.simultaneous_threshold_milliseconds": 20 },
+                                "to": [
+                                    {
+                                        "key_code": "3",
+                                        "modifiers": ["left_command", "left_shift"]
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
                         "description": "F3 and F4 trigger Shottr shortcuts",
                         "manipulators": [
                             {
@@ -283,6 +328,23 @@
                                 "to": [
                                     {
                                         "shell_command": "c=/opt/homebrew/bin/omniwmctl; f() { $c query focused-window --json | grep -o -m1 'ow_[A-Za-z0-9_-]*'; }; a=$(f); $c command focus up-or-right >/dev/null; [ -n \"$a\" ] && [ \"$a\" = \"$(f)\" ] && $c command focus-column first >/dev/null && $c command focus-window top >/dev/null"
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Hyper + Z → OmniWM move window to the other monitor",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "z",
+                                    "modifiers": { "mandatory": ["command", "control", "option", "shift"] }
+                                },
+                                "to": [
+                                    {
+                                        "shell_command": "c=/opt/homebrew/bin/omniwmctl; d() { $c query focused-window --json | grep -o -m1 'display:[0-9]*'; }; a=$(d); [ -n \"$a\" ] || exit 0; for dir in right left down up; do $c command move-to-monitor $dir >/dev/null; [ \"$(d)\" != \"$a\" ] && break; done"
                                     }
                                 ],
                                 "type": "basic"

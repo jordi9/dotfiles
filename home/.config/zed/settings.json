@@ -1,29 +1,28 @@
 // Zed settings
 //
-// For information on how to configure Zed, see the Zed
-// documentation: https://zed.dev/docs/configuring-zed
-//
-// To see all of Zed's default settings without changing your
-// custom settings, run `zed: open default settings` from the
-// command palette (cmd-shift-p / ctrl-shift-p)
+// See https://zed.dev/docs/configuring-zed, or run `zed: open default settings`
+// from the command palette to see every default.
 {
- "diff_view_style": "split",
- "git": {
-  "inline_blame": {
-   "location": "status_bar",
-   "enabled": false
-  }
- },
- "languages": {
-    "Kotlin": {
-      "language_servers": ["kotlin-lsp"]
-    }
-  },
+  "base_keymap": "Zed",
+  "ui_font_size": 16,
+  "buffer_font_size": 17.0,
   "buffer_line_height": {
     "custom": 1.2999999523162842
   },
+  "theme": {
+    "mode": "system",
+    "light": "Catppuccin Latte",
+    "dark": "One Dark"
+  },
   "project_panel": {
     "dock": "left"
+  },
+  "diff_view_style": "split",
+  "git": {
+    "inline_blame": {
+      "location": "status_bar",
+      "enabled": false
+    }
   },
   "disable_ai": false,
   "cli_default_open_behavior": "new_window",
@@ -32,12 +31,117 @@
       "type": "registry"
     }
   },
-  "base_keymap": "Zed",
-  "ui_font_size": 16,
-  "buffer_font_size": 17.0,
-  "theme": {
-    "mode": "system",
-    "light": "Catppuccin Latte",
-    "dark": "One Dark",
+
+  // Language support that Zed does not bundle. Zed installs these on launch.
+  "auto_install_extensions": {
+    "catppuccin": true,
+    "caddyfile": true,
+    "html": true,
+    "emmet": true,
+    "oxc": true,
+    "tsgo": true,
+    "kotlin": true,
+    "java": true,
+    "toml": true,
+    "dockerfile": true,
+    "docker-compose": true,
+    "sql": true,
+    "xml": true,
+    "make": true,
+    "env": true
   },
+
+  "file_types": {
+    "Caddyfile": ["Caddyfile.*"]
+  },
+
+  // IDE-style editor features, off by default in Zed.
+  "autosave": "on_focus_change",
+  "inlay_hints": {
+    "enabled": true
+  },
+  "code_lens": "on",
+  "semantic_tokens": "combined",
+  "sticky_scroll": {
+    "enabled": true
+  },
+  "diagnostics": {
+    "inline": {
+      "enabled": true
+    }
+  },
+
+  // Oxlint and Oxfmt. In projects that depend on vite-plus, the oxc extension
+  // runs them through `vp`, which reads the lint and fmt blocks in vite.config.*.
+  "lsp": {
+    "oxlint": {
+      "initialization_options": {
+        "settings": {
+          "run": "onType",
+          "fixKind": "safe_fix"
+        }
+      }
+    },
+    "oxfmt": {
+      "initialization_options": {
+        "settings": {
+          "run": "onSave"
+        }
+      }
+    }
+  },
+
+  "languages": {
+    "JavaScript": {
+      "language_servers": ["typescript-ls", "!vtsls", "!typescript-language-server", "..."],
+      "format_on_save": "on",
+      "prettier": { "allowed": false },
+      "formatter": [
+        { "code_action": "source.fixAll.oxc" },
+        { "language_server": { "name": "oxfmt" } }
+      ]
+    },
+    "TypeScript": {
+      "language_servers": ["typescript-ls", "!vtsls", "!typescript-language-server", "..."],
+      "format_on_save": "on",
+      "prettier": { "allowed": false },
+      "formatter": [
+        { "code_action": "source.fixAll.oxc" },
+        { "language_server": { "name": "oxfmt" } }
+      ]
+    },
+    "TSX": {
+      "language_servers": ["typescript-ls", "!vtsls", "!typescript-language-server", "..."],
+      "format_on_save": "on",
+      "prettier": { "allowed": false },
+      "formatter": [
+        { "code_action": "source.fixAll.oxc" },
+        { "language_server": { "name": "oxfmt" } }
+      ]
+    },
+    "CSS": {
+      "prettier": { "allowed": false },
+      "formatter": [{ "language_server": { "name": "oxfmt" } }]
+    },
+    "HTML": {
+      "prettier": { "allowed": false },
+      "formatter": [{ "language_server": { "name": "oxfmt" } }]
+    },
+    "JSON": {
+      "prettier": { "allowed": false },
+      "formatter": [{ "language_server": { "name": "oxfmt" } }]
+    },
+    "JSONC": {
+      "prettier": { "allowed": false },
+      "formatter": [{ "language_server": { "name": "oxfmt" } }]
+    },
+    "Go": {
+      "code_actions_on_format": {
+        "source.organizeImports": true
+      }
+    },
+    "Kotlin": {
+      "language_servers": ["kotlin-lsp", "!kotlin-language-server", "..."]
+    }
+  }
 }

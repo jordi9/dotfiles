@@ -114,20 +114,20 @@ terminal = "terminal"
 [monitors]
 
 [[monitors.ranking]]
-displayUUID = "CE240B1E-1472-49DF-A537-A24CE95621DD"
-name = "LG ULTRAFINE"
+displayUUID = "2D743EF0-FBEF-43F4-8BAE-56722F358D7B"
+name = "LG HDR 4K"
 
 [[monitors.ranking]]
-displayUUID = "37D8832A-2D66-02CA-B9F7-8F30A301B230"
-name = "Built-in Retina Display"
+displayUUID = "CE240B1E-1472-49DF-A537-A24CE95621DD"
+name = "LG ULTRAFINE"
 
 [[monitors.ranking]]
 displayUUID = "21475596-57C5-486B-A8BC-766D98F115A9"
 name = "LG ULTRAFINE"
 
 [[monitors.ranking]]
-displayUUID = "3F44F45F-5A31-4104-8AE6-00B9F8C711E1"
-name = "LG HDR 4K"
+displayUUID = "37D8832A-2D66-02CA-B9F7-8F30A301B230"
+name = "Built-in Retina Display"
 
 [mouseWarp]
 constrainToArrangement = false
@@ -234,6 +234,21 @@ gridColumn = 1
 gridRow = 0
 monitorDisplayUUID = "CE240B1E-1472-49DF-A537-A24CE95621DD"
 monitorName = "LG ULTRAFINE"
+
+[[routing.arrangements.monitors]]
+gridColumn = 0
+gridRow = 0
+monitorDisplayUUID = "37D8832A-2D66-02CA-B9F7-8F30A301B230"
+monitorName = "Built-in Retina Display"
+
+[[routing.arrangements]]
+id = "5819A4D8-9688-4E1B-BC78-2421E15E99E2"
+
+[[routing.arrangements.monitors]]
+gridColumn = 1
+gridRow = 0
+monitorDisplayUUID = "2D743EF0-FBEF-43F4-8BAE-56722F358D7B"
+monitorName = "LG HDR 4K"
 
 [[routing.arrangements.monitors]]
 gridColumn = 0
@@ -430,6 +445,13 @@ bundleId = "com.colliderli.iina"
 id = "1182E764-471A-494A-9093-EEC763645C53"
 layout = "float"
 
+[[appRules]]
+assignToWorkspace = "3"
+axRole = "AXWindow"
+axSubrole = "AXStandardWindow"
+bundleId = "com.superlogical.rex"
+id = "07A3BA2C-3460-4F7B-AC47-FACBF5DA7A0F"
+
 [[hotkeys]]
 binding = "Unassigned"
 id = "toggleScratchpad.1"
@@ -581,14 +603,6 @@ id = "switchWorkspace.8"
 [[hotkeys]]
 binding = "Hyper+Command+9"
 id = "moveToWorkspace.8"
-
-[[hotkeys]]
-binding = "Hyper+R"
-id = "switchWorkspace.9"
-
-[[hotkeys]]
-binding = "Hyper+Command+R"
-id = "moveToWorkspace.9"
 
 [[hotkeys]]
 binding = "Unassigned"
@@ -785,10 +799,6 @@ id = "moveColumnToWorkspace.7"
 [[hotkeys]]
 binding = "Unassigned"
 id = "moveColumnToWorkspace.8"
-
-[[hotkeys]]
-binding = "Unassigned"
-id = "moveColumnToWorkspace.9"
 
 [[hotkeys]]
 binding = "Hyper+Command+Left Arrow"
@@ -1363,12 +1373,3 @@ name = "9"
 
 [workspaces.monitorAssignment]
 type = "secondary"
-
-[[workspaces]]
-displayName = "🖥️"
-id = "8E97C0D0-2236-4BBE-BCA2-FF5ADF23709C"
-layoutType = "default"
-name = "10"
-
-[workspaces.monitorAssignment]
-type = "main"

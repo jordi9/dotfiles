@@ -8,6 +8,9 @@ package_manager = "pnpm"
 [tools]
 bun = "1"
 go = "1.26"
+# Go language server and debugger for editors.
+"go:golang.org/x/tools/gopls" = "latest"
+"go:github.com/go-delve/delve/cmd/dlv" = "latest"
 gradle = "9"
 java = "temurin-25"
 node = "latest"
