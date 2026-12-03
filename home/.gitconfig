@@ -1,11 +1,3 @@
-[core]
-	excludesfile = /Users/jordigerona/.gitignore_global
-[difftool "sourcetree"]
-	cmd = opendiff \"$LOCAL\" \"$REMOTE\"
-	path = 
-[mergetool "sourcetree"]
-	cmd = /Applications/Sourcetree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
-	trustExitCode = true
 [alias]
 	st = status
 	ci = commit
@@ -55,18 +47,9 @@
 	default = simple
 [diff]
 	tool = vimdiff
-[filter "media"]
-	clean = git-media-clean %f
-	smudge = git-media-smudge %f
 [pull]
 	rebase = true
 [rebase]
-	instructionFormat = (%an <%ae>) %s
-	instructionFormat = %s - %an <%ae>
-	instructionFormat = %s [%an]
-	instructionFormat = %s  %C(blue)[%an]
-	instructionFormat = %s  %Cblue%[%an]%Creset
-	instructionFormat = %s [%an]
 	instructionFormat = %s [@%an]
 [commit]
 	template = ~/.gitcommittemplate
@@ -81,10 +64,6 @@
     # Default to personal account
 	email = jordi@donky.org
 	name = Jordi Gerona
-[includeIf "gitdir:~/homespace/"]
-  path = ~/.gitconfig-personal
-[includeIf "gitdir:~/workspace/"]
-  path = ~/.gitconfig-work
 [interactive]
 	diffFilter = delta --color-only
 [delta]

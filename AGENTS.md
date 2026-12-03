@@ -97,7 +97,7 @@ macOS permissions. Record failures instead of hiding them.
 ## Other tracked configuration
 
 - `home/.config/` contains XDG application configuration.
-- `home/.gitconfig` selects identities through directory-based includes.
+- `home/.gitconfig` holds the Git identity, aliases, and delta setup.
 - `themes/` contains legacy Zsh themes.
 
 ## Repository helpers
