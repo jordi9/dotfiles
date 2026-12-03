@@ -14,6 +14,9 @@ source ~/.orbstack/shell/init.zsh 2>/dev/null || :
 
 [[ -f ~/.config/secrets/env ]] && source ~/.config/secrets/env
 
+# Settings for this machine alone, kept out of the dotfiles.
+[[ -f ~/.zprofile.local ]] && source ~/.zprofile.local
+
 # Inherited PATHs (the Timi runner's, under launchd) already hold Homebrew, which
 # path_helper moves back and brew shellenv adds again: keep each entry once.
 typeset -U path PATH
