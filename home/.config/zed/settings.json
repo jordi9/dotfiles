@@ -3,6 +3,15 @@
 // See https://zed.dev/docs/configuring-zed, or run `zed: open default settings`
 // from the command palette to see every default.
 {
+  "agent": {
+    "favorite_models": [],
+    "commit_message_model": {
+      "provider": "openai-subscribed",
+      "model": "gpt-6.2-sol",
+      "enable_thinking": false
+    },
+    "model_parameters": []
+  },
   "base_keymap": "Zed",
   "ui_font_size": 16,
   "buffer_font_size": 17.0,
