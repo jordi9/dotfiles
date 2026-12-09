@@ -121,6 +121,15 @@ else
   ok "All coding agents are installed"
 fi
 
+rex_cli="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex"
+if [ ! -x "$rex_cli" ]; then
+  warn "Rex Beta is not installed; download it manually, open it once, then run init/rex.sh"
+elif [ "$HOME/.local/bin/rex" -ef "$rex_cli" ]; then
+  ok "rex is linked into ~/.local/bin"
+else
+  fail "rex is not linked into ~/.local/bin; run init/rex.sh"
+fi
+
 dotfiles_castle="$HOME/.homesick/repos/dotfiles"
 if [ -d "$dotfiles_castle" ]; then
   ok "The dotfiles Homeshick castle is present"

@@ -61,6 +61,10 @@ then sources optional machine configuration from `~/.zshrc.local`.
   their vendors' native installers. It skips an agent whose
   `~/.local/bin/<name>` link already exists, because native installs update
   themselves. Keep its agent list in sync with the doctor's.
+- `init/rex.sh` links Rex's command-line tool into `~/.local/bin/rex`. Rex Beta
+  has no Homebrew cask and puts `rex` on the PATH only in its own terminals, so
+  other shells and agents use the link. The doctor warns when Rex is missing
+  and fails when Rex is installed but the link isn't.
 - `init/zellij.sh` installs the checksum-pinned zjstatus binary. Its `--check`
   mode is read-only and is used by the doctor.
 - `init/doctor.sh` is read-only. It reports `OK`, `WARN`, and `FAIL`, and returns
@@ -78,8 +82,8 @@ Use the checks that match the change:
 
 ```sh
 # POSIX setup scripts
-sh -n init/agents.sh init/brew.sh init/doctor.sh init/mise.sh init/pnpm.sh init/zellij.sh
-shellcheck init/agents.sh init/brew.sh init/doctor.sh init/mise.sh init/pnpm.sh init/zellij.sh
+sh -n init/agents.sh init/brew.sh init/doctor.sh init/mise.sh init/pnpm.sh init/rex.sh init/zellij.sh
+shellcheck init/agents.sh init/brew.sh init/doctor.sh init/mise.sh init/pnpm.sh init/rex.sh init/zellij.sh
 
 # Zsh configuration
 for file in home/.zprofile home/.zshrc home/.zsh/*.zsh init/macos.zsh; do

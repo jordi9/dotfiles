@@ -64,6 +64,7 @@ Finish the setup:
 ```sh
 ./init/pnpm.sh
 ./init/agents.sh
+./init/rex.sh
 ./init/zellij.sh
 ya pkg install
 ./init/doctor.sh
@@ -74,6 +75,8 @@ exec zsh
 linking their commands.
 `init/agents.sh` installs Claude Code and Amp with their native installers,
 which keep them updated.
+`init/rex.sh` links Rex's command-line tool into `~/.local/bin`, so shells and
+agents outside Rex's own terminals find `rex`; open Rex once before running it.
 `init/zellij.sh` verifies the pinned zjstatus download before replacing the
 plugin. `init/doctor.sh` reads the resulting setup and returns nonzero only for
 missing requirements.
