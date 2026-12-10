@@ -2,7 +2,7 @@ version = 1
 
 [[sources]]
   path = "~/dev/skills"
-  skills = ["backend-craft", "bro", "build-sticky", "charter", "check-pi-extensions-changelog", "chloe", "code-review", "create-stickies", "frontend-craft", "jj9", "publish-stickies", "pull-sticky", "security-review", "setup-stickies", "structural-review", "tdd", "testing-craft", "typescript-craft"]
+  skills = ["backend-craft", "bro", "build-sticky", "charter", "check-pi-extensions-changelog", "chloe", "code-review", "create-stickies", "jj9", "k8s-app-deploy", "publish-stickies", "pull-sticky", "security-review", "setup-stickies", "structural-review", "tdd", "testing-craft"]
 
 [[sources]]
   repo = "mattpocock/skills"
@@ -27,3 +27,7 @@ version = 1
 [[sources]]
   repo = "cursor/plugins"
   skills = ["!unslop"]
+
+[[sources]]
+  repo = "vercel-labs/agent-skills"
+  skills = ["!vercel-composition-patterns", "!vercel-react-best-practices", "!vercel-react-view-transitions"]
