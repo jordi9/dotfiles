@@ -23,6 +23,8 @@ ruby = "3.4"
 "npm:slop-scan" = "latest"
 "npm:wrangler" = "latest"
 hunk = "latest"
+# Syncs ~/.agents/skills from ~/.agents/skills.toml.
+"github:jordi9/skillsrc" = "latest"
 "npm:skills" = "latest"
 "npm:shadcn" = "latest"
 process-compose = "1.122.0"
