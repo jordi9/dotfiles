@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.7.0",
+  "lastChangelogVersion": "1.9.0",
   "defaultProvider": "openai-codex",
   "defaultModel": "gpt-6.1-sol",
   "defaultThinkingLevel": "medium",
@@ -103,9 +103,10 @@
     "-builtin:codemode"
   ],
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-codex-goal\",\"scope\":\"user\"}": "0.7.11",
+    "{\"source\":\"npm:pi-codex-goal\",\"scope\":\"user\"}": "0.7.15",
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
-    "{\"source\":\"npm:pi-codex-image-gen\",\"scope\":\"user\"}": "0.3.2"
+    "{\"source\":\"npm:pi-codex-image-gen\",\"scope\":\"user\"}": "0.3.2",
+    "{\"source\":\"git:github.com/championswimmer/pi-context-usage\",\"scope\":\"user\"}": "2.1.1"
   },
   "fullscreenCopyOnSelect": true,
   "notices": {
